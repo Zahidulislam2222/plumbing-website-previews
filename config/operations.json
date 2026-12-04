@@ -1,0 +1,11 @@
+{
+  "_note": "Settings for local tooling, monitoring and the origin server (Rule 12). Never imported by the app, so none of it reaches the pages' JavaScript; page-facing settings live in config/site.json.",
+  "devPort": 3000,
+  "probe": {
+    "timeoutMs": 15000
+  },
+  "origin": {
+    "rateLimitPerSecond": 100,
+    "rateLimitBurst": 250
+  }
+}

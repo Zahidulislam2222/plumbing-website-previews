@@ -34,7 +34,7 @@ That is ordinary CDN load. The design goal is that almost none of it reaches the
 |---|---|---|
 | Hashed assets (`/assets/*`) | Cached at the edge and in browsers for a year; filenames change on every release, so no purge is needed | Verified: `Cache-Control: public, max-age=31536000, immutable`, served from the edge |
 | HTML pages | Cached at the edge for 5 minutes, so each edge location asks the origin about once per page per window; browsers still revalidate (`no-cache`) | Verified: Cloudflare cache rule for this host only; second request shows `cf-cache-status: HIT` |
-| Origin (nginx) | Serves cache misses only; static files from memory; isolated container; accepts at most 100 file requests per second in total (burst 250; `origin` in `config/site.json`) and answers 429 beyond that. Redirects and refused methods are answered before this limit; they cost almost nothing and Cloudflare is in front of them, which protects the shared server | Verified: healthy at 6 MB of its 128 MB limit; limit in `deploy/nginx.conf.template` |
+| Origin (nginx) | Serves cache misses only; static files from memory; isolated container; accepts at most 100 file requests per second in total (burst 250; `origin` in `config/operations.json`) and answers 429 beyond that. Redirects and refused methods are answered before this limit; they cost almost nothing and Cloudflare is in front of them, which protects the shared server | Verified: healthy at 6 MB of its 128 MB limit; limit in `deploy/nginx.conf.template` |
 | DDoS and abuse | Cloudflare proxy absorbs volumetric traffic; origin port not exposed | Verified: origin unreachable directly |
 | Data | None per visitor, so there is no database or session layer to scale | By design |
 

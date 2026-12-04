@@ -8,12 +8,13 @@
 // Exit code 1 on any failure, so it can drive an alert (see .github/workflows/uptime.yml).
 // Usage: npm run probe            (PUBLIC_ORIGIN overrides config/site.json publicOrigin)
 import site from '../config/site.json' with { type: 'json' };
+import operations from '../config/operations.json' with { type: 'json' };
 import { businessData, BUSINESS_DATA_SOURCE } from './business-data.mjs';
 import { isExpired } from '../src/lib/validate.ts';
 import content from '../src/content/site.json' with { type: 'json' };
 
 const origin = process.env.PUBLIC_ORIGIN ?? site.publicOrigin;
-const TIMEOUT_MS = site.probe.timeoutMs;
+const TIMEOUT_MS = operations.probe.timeoutMs;
 // Cloudflare's browser-integrity check rejects some non-browser user agents.
 const headers = { 'User-Agent': 'Mozilla/5.0 (compatible; plumbing-preview-probe)' };
 const today = new Date();

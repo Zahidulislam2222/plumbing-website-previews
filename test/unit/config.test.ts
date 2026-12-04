@@ -5,6 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import site from '../../config/site.json' with { type: 'json' };
+import operations from '../../config/operations.json' with { type: 'json' };
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const read = (...p: string[]) => readFileSync(join(root, ...p), 'utf8');
@@ -56,14 +57,14 @@ test('the Caddy template renders the site file for the public host', () => {
     .replace('%%PUBLIC_HOST%%', new URL(site.publicOrigin).host)
     .replace('%%HTTP_PORT%%', '18000');
   assert.equal(rendered, 'plumbing.mehzsolution.com {\n    encode zstd gzip\n    reverse_proxy 127.0.0.1:18000\n    log\n}\n');
-  // The origin rate limit comes from config/site.json, not from literals in the template.
+  // The origin rate limit comes from config/operations.json, not from literals in the template.
   const nginx = read('deploy', 'nginx.conf.template');
   assert.doesNotMatch(nginx, /rate=\d|burst=\d/);
   const nginxRendered = nginx
-    .split('%%ORIGIN_RATE%%').join(String(site.origin.rateLimitPerSecond))
-    .split('%%ORIGIN_BURST%%').join(String(site.origin.rateLimitBurst));
-  assert.match(nginxRendered, new RegExp(`rate=${site.origin.rateLimitPerSecond}r/s;`));
-  assert.match(nginxRendered, new RegExp(`burst=${site.origin.rateLimitBurst} nodelay;`));
+    .split('%%ORIGIN_RATE%%').join(String(operations.origin.rateLimitPerSecond))
+    .split('%%ORIGIN_BURST%%').join(String(operations.origin.rateLimitBurst));
+  assert.match(nginxRendered, new RegExp(`rate=${operations.origin.rateLimitPerSecond}r/s;`));
+  assert.match(nginxRendered, new RegExp(`burst=${operations.origin.rateLimitBurst} nodelay;`));
   assert.doesNotMatch(nginxRendered, /%%[A-Z_]+%%/);
 });
 

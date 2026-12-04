@@ -12,7 +12,8 @@ Newest first. Dates are release dates.
 - The Semgrep commit hook fails when Semgrep is missing instead of passing unchecked.
 
 ### Changed
-- The origin rate limit, the probe timeout and the dev server port moved into `config/site.json`.
+- The origin rate limit, the probe timeout and the dev server port moved into `config/operations.json`,
+  which the app never imports, so the published pages are unchanged.
 - GitHub Actions are pinned to commit SHAs.
 
 ## 2026-12-04: new address, home page, public repository

@@ -18,14 +18,6 @@
     "embedUrl": "https://maps.google.com/maps?q={query}&t=&z=12&ie=UTF8&iwloc=&output=embed"
   },
   "dev": {
-    "port": 3000,
     "servePort": 4175
-  },
-  "probe": {
-    "timeoutMs": 15000
-  },
-  "origin": {
-    "rateLimitPerSecond": 100,
-    "rateLimitBurst": 250
   }
 }

@@ -24,7 +24,7 @@ and tests: documents orient, they do not prove behaviour (Rules 4, 25).
    `whatsapp` only if the listing itself links to WhatsApp.
 3. **One owner per value (Rule 12).** Copy: `src/content/site.json`. Facts:
    `src/config/businesses.json` (private, never committed; fresh clones use
-   `businesses.example.json`). Site settings: `config/site.json`. Colours/fonts: `@theme` in
+   `businesses.example.json`). Site settings: `config/site.json`; tooling/server settings (never bundled): `config/operations.json`. Colours/fonts: `@theme` in
    `src/index.css`. Secrets/ports: release `.env` + `CREDENTIALS.md`.
 4. **No third-party request on page load.** Fonts and images are self-hosted; the map loads
    on click. Keep the CSP in `deploy/nginx.conf.template` strict; `serve-dist` enforces it locally.

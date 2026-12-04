@@ -42,7 +42,7 @@ Requires Node 22.18 or newer (the build scripts import TypeScript modules direct
 
 ```powershell
 npm ci
-npm run dev          # http://127.0.0.1:3000/<business> (dev.port in config/site.json)
+npm run dev          # http://127.0.0.1:3000/<business> (devPort in config/operations.json)
 npm run build        # dist/<business>/index.html per business that has not expired, plus the home page
 npm run serve        # http://127.0.0.1:4175/ (dev.servePort in config/site.json, or PORT): dist/ like production, CSP included
 ```
@@ -76,6 +76,7 @@ screens with motion allowed and WebGL available; phones never download it.
 | Business facts (one entry per business) | `src/config/businesses.json` (private) or `businesses.example.json`; each built page embeds only its own entry (`src/config/page.ts`) |
 | All page copy | `src/content/site.json` |
 | Site settings: public URL, author, preview age limits, map URLs | `config/site.json` |
+| Tooling and server settings: dev port, probe timeout, origin rate limit (never bundled) | `config/operations.json` |
 | Colours and fonts (design tokens) | `src/index.css` `@theme`; usage in `DESIGN.md` |
 | Message links (WhatsApp or SMS) | `src/lib/contact.ts` |
 | Data validation used by the build | `src/lib/validate.ts` |

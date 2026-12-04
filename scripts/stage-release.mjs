@@ -11,6 +11,7 @@ import { join, relative, sep } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import site from '../config/site.json' with { type: 'json' };
+import operations from '../config/operations.json' with { type: 'json' };
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const deployDir = join(root, 'memory', 'deployment');
@@ -58,7 +59,7 @@ mkdirSync(target);
 cpSync(join(releasesDir, previous, '.env'), join(target, '.env'));
 cpSync(join(root, 'deploy', 'compose.yaml'), join(target, 'compose.yaml'));
 cpSync(dist, join(target, 'dist'), { recursive: true });
-writeFileSync(join(target, 'nginx.conf'), render('deploy/nginx.conf.template', nginxValues(site)));
+writeFileSync(join(target, 'nginx.conf'), render('deploy/nginx.conf.template', nginxValues(operations)));
 writeFileSync(
   join(target, 'plumbing.caddy'),
   render('deploy/plumbing.caddy.template', { PUBLIC_HOST: new URL(site.publicOrigin).host, HTTP_PORT: env.HTTP_PORT })

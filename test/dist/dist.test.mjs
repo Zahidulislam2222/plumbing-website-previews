@@ -50,6 +50,8 @@ test('each page carries only its own business; the shared bundle carries none', 
     for (const b of data.businesses) {
       assert.ok(!js.includes(b.phone) && !js.includes(b.slug), `${file} contains ${b.slug}`);
     }
+    // Tooling and server settings (config/operations.json) never reach the pages' code.
+    assert.doesNotMatch(js, /rateLimitPerSecond|timeoutMs|devPort/, `${file} contains operations settings`);
   }
 });
 
