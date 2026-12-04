@@ -1,0 +1,137 @@
+{
+  "_note": "Fictional example businesses (555-01xx numbers are reserved for fiction). The build uses this file only when the private src/config/businesses.json is absent, so a fresh checkout builds and tests without the real list. asOf is the reference date builds and tests use for this file.",
+  "asOf": "2026-12-04",
+  "kingstonAreas": [
+    {
+      "name": "Half Way Tree",
+      "slug": "half-way-tree",
+      "parish": "St. Andrew"
+    },
+    {
+      "name": "New Kingston",
+      "slug": "new-kingston",
+      "parish": "St. Andrew"
+    },
+    {
+      "name": "Constant Spring",
+      "slug": "constant-spring",
+      "parish": "St. Andrew"
+    },
+    {
+      "name": "Liguanea",
+      "slug": "liguanea",
+      "parish": "St. Andrew"
+    },
+    {
+      "name": "Barbican",
+      "slug": "barbican",
+      "parish": "St. Andrew"
+    },
+    {
+      "name": "Manor Park",
+      "slug": "manor-park",
+      "parish": "St. Andrew"
+    },
+    {
+      "name": "Cherry Gardens",
+      "slug": "cherry-gardens",
+      "parish": "St. Andrew"
+    },
+    {
+      "name": "Mona",
+      "slug": "mona",
+      "parish": "St. Andrew"
+    },
+    {
+      "name": "Cross Roads",
+      "slug": "cross-roads",
+      "parish": "Kingston"
+    },
+    {
+      "name": "Downtown Kingston",
+      "slug": "downtown-kingston",
+      "parish": "Kingston"
+    },
+    {
+      "name": "Portmore",
+      "slug": "portmore",
+      "parish": "St. Catherine"
+    },
+    {
+      "name": "Spanish Town",
+      "slug": "spanish-town",
+      "parish": "St. Catherine"
+    }
+  ],
+  "businesses": [
+    {
+      "slug": "harbour-view-plumbing",
+      "name": "Harbour View Plumbing",
+      "phone": "+18765550101",
+      "phoneDisplay": "+1 876-555-0101",
+      "whatsapp": "+18765550111",
+      "region": "Kingston & St. Andrew",
+      "is24h": true,
+      "hours": null,
+      "rating": 4.6,
+      "reviewCount": 48,
+      "mapsQuery": "Harbour View, Kingston, Jamaica",
+      "useKingstonAreas": true,
+      "publishedOn": "2026-12-04",
+      "factsCheckedOn": "2026-12-04"
+    },
+    {
+      "slug": "blue-mountain-pipe-works",
+      "name": "Blue Mountain Pipe Works",
+      "phone": "+18765550102",
+      "phoneDisplay": "+1 876-555-0102",
+      "whatsapp": null,
+      "region": "Portmore",
+      "is24h": false,
+      "hours": "Mon–Fri 8 AM–6 PM, Sat 9 AM–2 PM",
+      "rating": 4.5,
+      "reviewCount": 17,
+      "mapsQuery": "Portmore, Jamaica",
+      "useKingstonAreas": false,
+      "publishedOn": "2026-12-04",
+      "factsCheckedOn": "2026-12-04"
+    },
+    {
+      "slug": "island-wide-drain-care",
+      "name": "Island Wide Drain Care",
+      "phone": "+18765550103",
+      "phoneDisplay": "+1 876-555-0103",
+      "whatsapp": null,
+      "region": "Jamaica",
+      "is24h": false,
+      "hours": null,
+      "rating": 3.8,
+      "reviewCount": 9,
+      "mapsQuery": "Jamaica",
+      "useKingstonAreas": false,
+      "publishedOn": "2026-12-04",
+      "factsCheckedOn": "2026-12-04",
+      "services": [
+        "leak-repair",
+        "drain-unblocking",
+        "water-tank-pump"
+      ]
+    },
+    {
+      "slug": "seaside-water-tanks",
+      "name": "Seaside Water Tanks & Pumps",
+      "phone": "+18765550104",
+      "phoneDisplay": "+1 876-555-0104",
+      "whatsapp": null,
+      "region": "Montego Bay, St. James",
+      "is24h": true,
+      "hours": null,
+      "rating": 5.0,
+      "reviewCount": 6,
+      "mapsQuery": "Montego Bay, Jamaica",
+      "useKingstonAreas": false,
+      "publishedOn": "2026-12-04",
+      "factsCheckedOn": "2026-12-04"
+    }
+  ]
+}

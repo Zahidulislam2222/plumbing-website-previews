@@ -1,0 +1,32 @@
+# External uptime probe of the live site (scripts/probe.mjs): home page, 404, favicon, headers
+# and every business page named in the PROBE_SLUGS secret. A failed run makes GitHub
+# notify the owner. Cost guard: runs only on a public repository (free hosted runners); see
+# security.yml. On a private repository use `npm run probe` locally or an external monitor.
+name: uptime
+on:
+  schedule:
+    - cron: '17 */3 * * *' # every 3 hours
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run probe
+        env:
+          # Comma-separated business slugs, stored as a repository secret so the public
+          # repository never lists the businesses. Without it only site-wide checks run.
+          PROBE_SLUGS: ${{ secrets.PROBE_SLUGS }}

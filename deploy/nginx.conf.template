@@ -1,0 +1,64 @@
+# Rendered into each release folder by scripts/stage-release.mjs (values from config/site.json).
+worker_processes auto;
+pid /tmp/nginx.pid;
+error_log /dev/stderr warn;
+events { worker_connections 512; }
+http {
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+    access_log off;
+    sendfile on;
+    server_tokens off;
+    client_body_temp_path /tmp/client;
+    proxy_temp_path /tmp/proxy;
+    fastcgi_temp_path /tmp/fastcgi;
+    uwsgi_temp_path /tmp/uwsgi;
+    scgi_temp_path /tmp/scgi;
+    # Aggregate origin guard; never trust visitor-controlled forwarded IP headers.
+    limit_req_zone $server_name zone=origin_budget:1m rate=100r/s;
+    map $uri $resource_cache_control {
+        default "public, no-cache, no-transform";
+        ~^/assets/ "public, max-age=31536000, immutable";
+    }
+    map $status $cache_control {
+        default "no-store, no-transform";
+        ~^(200|304)$ $resource_cache_control;
+    }
+    server {
+        listen 8080;
+        root /usr/share/nginx/html;
+        index index.html;
+        absolute_redirect off;
+        # Canonical redirects apply only to client requests, not internal index resolution.
+        if ($request_uri ~ ^(.+)/index\.html(?:\?.*)?$) { return 308 $1$is_args$args; }
+        if ($request_uri ~ ^(.+)/\?(.*)$) { return 308 $1?$2; }
+        if ($request_uri ~ ^(.+)/$) { return 308 $1; }
+        client_max_body_size 1k;
+        client_body_timeout 10s;
+        client_header_timeout 10s;
+        send_timeout 30s;
+        keepalive_timeout 30s;
+        limit_req zone=origin_budget burst=250 nodelay;
+        limit_req_status 429;
+        if ($request_method !~ ^(GET|HEAD)$) { return 405; }
+        add_header Cache-Control $cache_control always;
+        # Preview pages for prospective clients: keep them out of search results.
+        add_header X-Robots-Tag "noindex, nofollow" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Referrer-Policy strict-origin-when-cross-origin always;
+        add_header X-Frame-Options DENY always;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()" always;
+        # Fonts and images are self-hosted; only the click-to-load Google map is third-party.
+        add_header Content-Security-Policy "default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests" always;
+        add_header Cross-Origin-Opener-Policy same-origin always;
+        error_page 404 /404.html;
+        location = /healthz { access_log off; default_type text/plain; return 200 "plumbing-ok\n"; }
+        # The root is a home page about the service; it never lists the businesses.
+        location = / { try_files /index.html =404; }
+        location ~ /\. { return 404; }
+        location ~* \.(php|env|sql|bak|log|map|pem|key|ya?ml|toml)$ { return 404; }
+        location /assets/ { try_files $uri =404; }
+        location / { try_files $uri/index.html $uri =404; }
+    }
+}

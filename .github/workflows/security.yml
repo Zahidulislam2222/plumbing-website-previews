@@ -1,0 +1,61 @@
+# Security backstop (owner template, ~/.security-hooks/templates/security-ci.yml), adapted:
+# bandit removed (no Python in this repo).
+# Cost guard: jobs run only when the repository is public, where standard hosted runners
+# are free. On a private repository they are skipped, because private-repo minutes may be
+# billed and the billing settings could not be verified (global Rule 5). The same gates run
+# locally through pre-commit and `npm run check`.
+name: security
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history so gitleaks scans every commit
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  semgrep:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pipx run semgrep scan --error --config p/security-audit --metrics=off
+
+  npm-audit:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm audit --audit-level=moderate
+
+  # OPTIONAL: LLM security review of PR diffs. PAID API usage (ANTHROPIC_API_KEY).
+  # Left commented out on purpose; enabling it needs the owner's explicit approval (Rule 5).
+  # claude-security-review:
+  #   if: github.event_name == 'pull_request'
+  #   runs-on: ubuntu-latest
+  #   permissions:
+  #     pull-requests: write
+  #     contents: read
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: anthropics/claude-code-security-review@main
+  #       with:
+  #         claude-api-key: ${{ secrets.ANTHROPIC_API_KEY }}

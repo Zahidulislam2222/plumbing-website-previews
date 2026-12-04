@@ -1,0 +1,37 @@
+# Security pre-commit template — copy to any repo root, then run: pre-commit install
+# Layer 4 of the AI-code security pipeline: agent-agnostic (catches Claude Code,
+# Codex, Cursor, and manual edits alike, because everything funnels through git).
+#
+# Requirements: pre-commit, gitleaks and bandit on PATH; Node 22.18+; Semgrep on PATH (or the
+# owner's WSL wrapper on Windows, see scripts/semgrep-hook.mjs). CI runs every scanner as well.
+
+repos:
+  - repo: local
+    hooks:
+      - id: gitleaks-staged
+        name: gitleaks (secrets in staged diff)
+        entry: gitleaks git --pre-commit --staged --redact --no-banner --verbose
+        language: system
+        pass_filenames: false
+
+      - id: bandit
+        name: bandit (Python SAST, medium+ severity)
+        entry: bandit -q -ll
+        language: system
+        types: [python]
+
+      - id: semgrep
+        name: semgrep p/security-audit
+        entry: node scripts/semgrep-hook.mjs
+        language: system
+        types: [text]
+        # Semgrep is the slowest layer (seconds per commit). If it annoys you,
+        # comment this hook out here and keep Semgrep in CI only.
+
+      # Project gates: types, lint and unit tests run on every commit (fast, no network).
+      - id: project-check
+        name: types, lint, unit tests
+        entry: npm run --silent precommit
+        language: system
+        pass_filenames: false
+        files: ^(src|scripts|test|config|deploy|index\.html|package\.json|\.oxlintrc\.json)

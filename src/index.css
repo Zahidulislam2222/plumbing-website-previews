@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens: the only place colours and font families are defined (see DESIGN.md).
+ * Tailwind 4 turns each --color-* into utilities such as bg-navy, text-aqua, border-sun/40.
+ */
+@theme {
+  --font-heading: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
+
+  --color-navy: #0B1E3F;
+  --color-navy-deep: #07152B;
+  --color-navy-ink: #040C1A;
+  --color-aqua: #1EC8FF;
+  --color-aqua-soft: #38BDF8;
+  --color-ocean: #0284C7;
+  --color-sun: #FFB020;
+  --color-ember: #F59E0B;
+  --color-ember-deep: #D97706;
+  --color-brass-dark: #B45309;
+  --color-brass-shadow: #78350F;
+  --color-whatsapp: #25D366;
+  --color-whatsapp-dark: #20BA59;
+  --color-chrome-light: #FFFFFF;
+  --color-chrome-mid: #CBD5E1;
+  --color-chrome-dark: #64748B;
+  --color-chrome-shadow: #334155;
+  --color-page-text: #F8FAFC;
+}
+
+@layer base {
+  /* Keep focused and linked-to elements clear of the fixed header (136px tall on phones with the
+     preview banner) and the phone call bar (69px). Checked by the WCAG 2.4.11 browser test. */
+  html {
+    scroll-padding-top: 9rem;
+  }
+  @media (max-width: 767px) {
+    html {
+      scroll-padding-bottom: 5.5rem;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-navy);
+    color: var(--color-page-text);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.025em;
+  }
+
+  /* Visible keyboard focus everywhere, including links that set no focus style of their own. */
+  :focus-visible {
+    outline: 2px solid var(--color-aqua);
+    outline-offset: 2px;
+  }
+}
+
+/* Glassmorphism custom helpers */
+.glass-card {
+  background: rgba(15, 34, 69, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(30, 200, 255, 0.16);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-card-hover {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-card-hover:hover {
+  background: rgba(20, 45, 90, 0.82);
+  border-color: rgba(30, 200, 255, 0.45);
+  box-shadow: 0 20px 40px -12px rgba(11, 30, 63, 0.8), 0 0 25px -4px rgba(30, 200, 255, 0.25);
+  transform: translateY(-4px);
+}
+
+.glass-nav {
+  background: rgba(11, 30, 63, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(30, 200, 255, 0.18);
+}
+
+/* Button Shine Sweep Animation */
+.shine-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-sweep::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.32) 50%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  transform: rotate(25deg);
+  animation: shine-glide 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes shine-glide {
+  0% {
+    left: -60%;
+  }
+  25% {
+    left: 140%;
+  }
+  100% {
+    left: 140%;
+  }
+}
+
+/* Water Droplet Pulse Animation */
+@keyframes waterDrop {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(4px) scale(0.96);
+  }
+}
+
+.animate-water-drop {
+  animation: waterDrop 2.2s ease-in-out infinite;
+}
+
+@keyframes pipe-dash {
+  to {
+    stroke-dashoffset: -220;
+  }
+}
+
+.animate-pipe-dash {
+  animation: pipe-dash 3s linear infinite;
+}
+
+/* Subtle water ripple background */
+.water-ripple-bg {
+  background: radial-gradient(circle at 50% 20%, rgba(30, 200, 255, 0.12) 0%, rgba(11, 30, 63, 0) 65%),
+              radial-gradient(circle at 85% 70%, rgba(14, 165, 233, 0.08) 0%, rgba(11, 30, 63, 0) 50%);
+}
+
+/* Clean Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-navy-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(30, 200, 255, 0.27);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(30, 200, 255, 0.53);
+}
+
+/* Reduced motion: stop CSS animation and smooth scrolling. Motion (JS) animation is
+   switched off by <MotionConfig reducedMotion="user"> in main.tsx, and the 3D scene
+   is replaced by the still illustration in HeroVisual.tsx. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,401 @@
+{
+  "_note": "All page copy. Placeholders in {braces} are filled per business (see src/lib/template.ts). Rule: state only what the business's Google Maps listing supports, or give neutral advice. No guarantees, prices, response times, staff titles or equipment claims. test/unit/content.test.ts enforces the banned phrases.",
+  "page": {
+    "title": "Preview: {name} | {titlePrefix}Plumber in {areaServed}",
+    "titlePrefixOpen24": "24/7 ",
+    "description": "Website preview for {name}, not its official site. Rated {rating}★ from {reviewCount} Google reviews. Call {phoneDisplay} about leaks, blocked drains, tanks and pumps.",
+    "noscript": "This is a website preview for {name}, not its official site, and it needs JavaScript. To reach {name}, call",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "Website previews by"
+  },
+  "nav": {
+    "links": [
+      {
+        "name": "Services",
+        "href": "#services"
+      },
+      {
+        "name": "How It Works",
+        "href": "#how-it-works"
+      },
+      {
+        "name": "Ratings",
+        "href": "#why-us"
+      },
+      {
+        "name": "Reviews",
+        "href": "#reviews"
+      },
+      {
+        "name": "Areas",
+        "href": "#areas"
+      },
+      {
+        "name": "FAQ",
+        "href": "#faq"
+      }
+    ],
+    "previewBanner": "Website preview made for {name} by",
+    "previewBannerSuffix": ". Not the official website of {name}.",
+    "call": "Call",
+    "callNow": "Call Now",
+    "menuAria": "Open navigation menu",
+    "menuCloseAria": "Close navigation menu",
+    "skipLink": "Skip to content",
+    "dismissTipAria": "Dismiss tip",
+    "sectionsAria": "Page sections"
+  },
+  "channel": {
+    "whatsapp": {
+      "name": "WhatsApp",
+      "button": "WhatsApp",
+      "buttonLong": "Send a WhatsApp",
+      "tooltip": "Message {name} on WhatsApp",
+      "aria": "Message {name} on WhatsApp"
+    },
+    "sms": {
+      "name": "a text message",
+      "button": "Text",
+      "buttonLong": "Send a Text",
+      "tooltip": "Send {name} a text message",
+      "aria": "Send {name} a text message"
+    },
+    "defaultMessage": "Hi {name}, I need a plumber at [my address]. Please let me know when you can come and the price."
+  },
+  "hours": {
+    "open24": "Open 24 hours, 7 days",
+    "open24Short": "Open 24 hours",
+    "open24Note": "Nights, weekends and holidays",
+    "unknown": "Call to check opening hours"
+  },
+  "hero": {
+    "headlineWords": [
+      "Leak?",
+      "Blocked",
+      "drain?",
+      "No",
+      "water?",
+      "Get",
+      "it",
+      "fixed."
+    ],
+    "highlightWords": [
+      "Leak?",
+      "fixed."
+    ],
+    "reviewsLabel": "({reviewCount} Google reviews)",
+    "sub": "{name} is a plumber in {areaServed}, rated {rating}★ from {reviewCount} Google reviews.",
+    "subOpen24": " Listed on Google as open 24 hours.",
+    "subAction": " Call or send a message to describe the problem and ask for a price and an arrival time.",
+    "callButton": "Call {phoneDisplay}",
+    "chips": [
+      "{rating}★ on Google",
+      "{hoursShort}",
+      "{region}"
+    ],
+    "visualLabel": "Illustration",
+    "visualCardTitle": "Plumbing in {region}",
+    "visualCardBadge": "{hoursShort}"
+  },
+  "emergency": {
+    "badge": "Urgent job?",
+    "textOpen24": "Burst pipe? Call {phoneDisplay}. {name} is listed as open 24 hours.",
+    "textDefault": "Burst pipe? Call {phoneDisplay} and turn off your main stopcock while you wait.",
+    "button": "Call Now"
+  },
+  "services": {
+    "badge": "Plumbing jobs in {region}",
+    "heading": "Common Plumbing Jobs",
+    "intro": "Typical jobs a plumber handles. Ask {name} which of these they take on and what it will cost.",
+    "cta": "Ask about this job",
+    "message": "Hi {name}, I would like a price for: {service}. My area is: ",
+    "otherPrefix": "Something else?",
+    "otherLink": "Call {phoneDisplay} and describe it",
+    "items": [
+      {
+        "id": "leak-repair",
+        "title": "Leak Repair",
+        "iconType": "leak",
+        "description": "Dripping taps, leaking pipes, damp ceilings and running toilets. Leaks waste water and push up the bill."
+      },
+      {
+        "id": "drain-unblocking",
+        "title": "Blocked Drains",
+        "iconType": "drain",
+        "description": "Blocked sinks, showers, toilets and outside drains."
+      },
+      {
+        "id": "water-tank-pump",
+        "title": "Water Tanks & Pumps",
+        "iconType": "tank",
+        "description": "Storage tanks, pressure pumps and float valves, for when the supply is cut or the pressure is low."
+      },
+      {
+        "id": "bathroom-kitchen",
+        "title": "Bathroom & Kitchen Fixtures",
+        "iconType": "bathroom",
+        "description": "Sinks, toilets, showers and taps fitted or repaired."
+      },
+      {
+        "id": "water-heater",
+        "title": "Water Heaters",
+        "iconType": "heater",
+        "description": "Electric and solar water heaters that give no hot water or leak."
+      },
+      {
+        "id": "pipe-replacement",
+        "title": "Pipe Repair & Replacement",
+        "iconType": "pipe",
+        "description": "Old, corroded or damaged pipes that cause low pressure or rusty water."
+      }
+    ]
+  },
+  "howItWorks": {
+    "badge": "How it works",
+    "heading": "From First Call to Fixed",
+    "intro": "What to expect when you contact {name}.",
+    "steps": [
+      {
+        "number": "01",
+        "icon": "phone",
+        "title": "Call or Message",
+        "subtitle": "Describe the problem",
+        "description": "Call {phoneDisplay} or send {channelName} with your area and a photo or short description of the problem.",
+        "highlight": "A photo helps explain the problem"
+      },
+      {
+        "number": "02",
+        "icon": "price",
+        "title": "Agree the Price and Time",
+        "subtitle": "Before work starts",
+        "description": "Ask for the full price, the arrival time and how to pay before any work starts.",
+        "highlight": "Get the price before work starts"
+      },
+      {
+        "number": "03",
+        "icon": "check",
+        "title": "Check the Work",
+        "subtitle": "Before the plumber leaves",
+        "description": "Run the water and check for drips before the plumber leaves, and ask whether the parts or labour carry any warranty.",
+        "highlight": "Run the taps before they go"
+      }
+    ],
+    "cta": "Send a message to {name}",
+    "ctaMessage": "Hi {name}, I would like to book a plumber. My area is: "
+  },
+  "whyUs": {
+    "badge": "Rated {rating}★ on Google",
+    "heading": "At a Glance",
+    "intro": "Facts from the public Google Maps listing of {name}, checked {factsCheckedOn}.",
+    "metrics": {
+      "reviewsLabel": "Google Reviews",
+      "reviewsNote": "On Google Maps",
+      "ratingLabel": "Average Rating",
+      "ratingNote": "From Google reviewers",
+      "hoursValueOpen24": "24/7",
+      "hoursLabel": "Opening Hours",
+      "areaLabel": "Based In",
+      "areaNote": "As listed on Google",
+      "hoursValueSet": "Set hours",
+      "hoursValueUnknown": "Ask"
+    },
+    "tipsHeading": "Before You Book Any Plumber",
+    "tips": [
+      {
+        "icon": "price",
+        "title": "Agree the price first",
+        "description": "Ask for the full price, including parts and any call-out charge, before work starts."
+      },
+      {
+        "icon": "stopcock",
+        "title": "Know your stopcock",
+        "description": "Find your main stopcock now, so you can turn the water off fast if a pipe bursts."
+      },
+      {
+        "icon": "photo",
+        "title": "Send a photo",
+        "description": "A clear photo or short video helps the plumber understand the problem and bring the right parts."
+      },
+      {
+        "icon": "check",
+        "title": "Check the work",
+        "description": "Run the taps and look for drips before the plumber leaves."
+      }
+    ]
+  },
+  "reviews": {
+    "badge": "Google Reviews",
+    "heading": "Rated {rating}★ on Google",
+    "intro": "{reviewCount} people have reviewed {name} on Google Maps.",
+    "summary": "Average rating from {reviewCount} Google reviews",
+    "link": "Read the reviews on Google Maps",
+    "viewAll": "View all {reviewCount} on Google Maps",
+    "prevAria": "Previous review",
+    "nextAria": "Next review",
+    "slideAria": "Show review {index}"
+  },
+  "gallery": {
+    "badge": "Job photos",
+    "heading": "Before & After Photos",
+    "intro": "This space is for job photos from {name}. None have been added to this preview yet.",
+    "placeholderLabel": "Photo placeholder",
+    "tiles": [
+      "Leak repair: before and after",
+      "Tank and pump: before and after",
+      "Finished bathroom",
+      "Drain clearing",
+      "Pipe replacement"
+    ]
+  },
+  "areas": {
+    "headingOpen24": "Where {name} Works",
+    "headingDefault": "Where {name} Works",
+    "intro": "{name} is listed in {region}. Ask whether they can reach your area.",
+    "noAreasText": "Send your address and ask whether {name} can reach you.",
+    "noAreasButton": "Ask about my area",
+    "chipsLabel": "Nearby areas. Tap one to ask about it:",
+    "areaButton": "Ask about {area}",
+    "areaMessage": "Hi {name}, do you cover {area}? I need a plumber.",
+    "areaNote": "Ask for an arrival time",
+    "notListedLabel": "Not listed?",
+    "notListedText": "Send your address and ask whether {name} can reach you.",
+    "mapTitle": "{name} on Google Maps",
+    "mapOpen": "Open in Google Maps",
+    "mapLoad": "Show the map",
+    "mapNote": "The map loads from Google only when you tap the button. Google then receives your IP address.",
+    "mapFrameTitle": "Map showing {name}"
+  },
+  "quote": {
+    "badge": "Message builder",
+    "heading": "Write Your Message in 4 Steps",
+    "intro": "Answer four questions and this page writes a message for you to send to {name}. Nothing is sent until you tap send, and nothing is stored on this site.",
+    "title": "Message builder",
+    "note": "Not a live chat and not AI: this page only puts your answers into a message. They stay on your device until you send them.",
+    "startOver": "Start over",
+    "prompts": {
+      "problem": "What is the problem?",
+      "location": "Where is the job? Pick an area or type your own.",
+      "urgency": "How soon do you need a plumber?",
+      "name": "What name should {name} ask for?",
+      "done": "Your message is ready. Check it below, then tap send."
+    },
+    "labels": {
+      "problem": "Select your problem",
+      "location": "Select or type your area",
+      "urgency": "Select how urgent it is",
+      "name": "Your name",
+      "summary": "Your message"
+    },
+    "problems": [
+      "Leak",
+      "Blocked drain",
+      "No water",
+      "Water heater",
+      "Other"
+    ],
+    "urgency": [
+      {
+        "label": "Now (emergency)",
+        "description": "Active leak or burst pipe",
+        "tone": "urgent"
+      },
+      {
+        "label": "Today",
+        "description": "Needs fixing within hours",
+        "tone": "soon"
+      },
+      {
+        "label": "This week",
+        "description": "Can be booked ahead",
+        "tone": "later"
+      }
+    ],
+    "locationPlaceholder": "Type your area",
+    "locationPlaceholderWithAreas": "Or type your area",
+    "namePlaceholder": "Your name",
+    "confirm": "Confirm",
+    "next": "Next",
+    "summaryFields": {
+      "problem": "Problem",
+      "location": "Location",
+      "urgency": "Urgency",
+      "name": "Name"
+    },
+    "messageLines": [
+      "Plumbing request for {name}",
+      "Name: {customer}",
+      "Problem: {problem}",
+      "Location: {location}",
+      "Urgency: {urgency}",
+      "",
+      "Please let me know the price and when you can come."
+    ],
+    "sendWhatsapp": "Send on WhatsApp",
+    "sendSms": "Send as a text to {phoneDisplay}"
+  },
+  "faq": {
+    "badge": "Common questions",
+    "heading": "Frequently Asked Questions",
+    "intro": "Quick answers about prices, areas and arrival times.",
+    "items": [
+      {
+        "question": "Can I get a price before the plumber comes?",
+        "answer": "Send a photo or a short video of the problem with your area by {channelName}, and ask {name} for a price."
+      },
+      {
+        "question": "Can I call at night or on a public holiday?",
+        "answer": "{name} is listed on Google Maps as open 24 hours. Call {phoneDisplay} to check who is available.",
+        "only24h": true
+      },
+      {
+        "question": "Which areas are covered?",
+        "answer": "{name} is listed in {region}. Send your address and ask whether they can reach you."
+      },
+      {
+        "question": "How fast can a plumber get to me?",
+        "answer": "Ask for an arrival time when you call. While you wait, turn off your main stopcock to limit the damage."
+      },
+      {
+        "question": "How do I pay?",
+        "answer": "Agree the price and how you will pay before any work starts."
+      }
+    ],
+    "helpHeading": "Still have a question?",
+    "helpText": "Call {phoneDisplay} or send a message to {name}.",
+    "helpMessage": "Hi {name}, I have a plumbing question: "
+  },
+  "finalCta": {
+    "badge": "Plumbing in {region}",
+    "heading": "Got a plumbing problem?",
+    "highlight": "Get it fixed.",
+    "text": "A small leak can turn into water damage and a high water bill. Call or message {name}.",
+    "callButton": "Call {phoneDisplay}",
+    "message": "Hi {name}, I need plumbing help. Please contact me."
+  },
+  "footer": {
+    "description": "Plumbing in {region}. Call or message for a price.",
+    "servicesHeading": "Plumbing Jobs",
+    "contactHeading": "Contact",
+    "areaHeading": "Area",
+    "mapLink": "View on Google Maps",
+    "ratingLabel": "{rating}★ rating",
+    "reviewsLabel": "({reviewCount} reviews)",
+    "previewNotice": "Preview made by {author} for {name}. Not the official website of {name}. Business details come from its public Google Maps listing, checked {factsCheckedOn}.",
+    "removalText": "Own this business and want this page taken down?",
+    "removalLink": "Ask for removal",
+    "credit": "Website by"
+  },
+  "home": {
+    "title": "Plumbing website previews for Jamaican businesses",
+    "description": "Personalised preview websites for plumbing businesses in Jamaica, built only from each business's public Google Maps listing.",
+    "heading": "Website previews for plumbing businesses in Jamaica",
+    "intro": "Each page on this site is a personalised preview website for one plumbing business, built only from its public Google Maps listing: name, phone, rating, review count, opening hours and area. It shows the owner what their own website could look like, and visitors can call or message the business straight from the page.",
+    "points": [
+      "Facts only: a page states what the business's public listing shows, plus neutral advice. No invented promises, prices or guarantees.",
+      "Private by default: no cookies, no tracking and no third-party requests. The map loads only when a visitor asks for it.",
+      "Not the official website of any business. Every page says so, and an owner can ask for their page to be removed at any time."
+    ],
+    "linksNote": "Preview links are shared directly with each business owner, so they are not listed here.",
+    "contactText": "Questions or removal requests:"
+  }
+}

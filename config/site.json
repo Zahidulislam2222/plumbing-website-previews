@@ -1,0 +1,23 @@
+{
+  "_note": "Single owner for site-wide settings (Rule 12). Read by the app, the build scripts, the deploy renderer and the tests. Deployment secrets and ports live in the release .env, not here.",
+  "publicOrigin": "https://plumbing.mehzsolution.com",
+  "author": {
+    "name": "Zahidul Islam",
+    "url": "https://zahidul-islam.com",
+    "contactUrl": "https://zahidul-islam.com/#contact"
+  },
+  "preview": {
+    "maxAgeDays": 60,
+    "factsMaxAgeDays": 45
+  },
+  "limits": {
+    "messageFieldMaxLength": 80
+  },
+  "maps": {
+    "searchUrl": "https://www.google.com/maps/search/?api=1&query={query}",
+    "embedUrl": "https://maps.google.com/maps?q={query}&t=&z=12&ie=UTF8&iwloc=&output=embed"
+  },
+  "dev": {
+    "servePort": 4175
+  }
+}

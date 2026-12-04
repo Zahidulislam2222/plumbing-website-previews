@@ -1,0 +1,23 @@
+node_modules/
+build/
+/dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+memory/
+CREDENTIALS.md
+BUILD_PLAN.md
+PROJECT-DOSSIER.md
+TASKS.md
+study/
+/tests/
+test-results/
+
+# Real business list (third-party facts and the outreach list): private, never in git.
+# A fresh clone builds from src/config/businesses.example.json.
+src/config/businesses.json
+
+# Public Google Doc source and PDF (published separately, not part of the code repository)
+my-project-view/
