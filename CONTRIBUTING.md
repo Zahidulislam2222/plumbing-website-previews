@@ -6,6 +6,8 @@ Thank you for helping. A few rules keep the pages truthful and the site safe.
 
 - Node 22.18 or newer, then `npm ci`.
 - Install the commit hooks: `pre-commit install` (gitleaks, Semgrep, types, lint and unit tests).
+  The Semgrep hook needs Semgrep installed (`pip install semgrep`; under WSL on Windows) and
+  fails rather than skipping when it is missing.
 - A fresh clone uses the fictional businesses in `src/config/businesses.example.json`.
 
 ## Making a change

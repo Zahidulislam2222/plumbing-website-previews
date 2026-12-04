@@ -4,7 +4,7 @@
 
 | Indicator | Objective | How it is measured |
 |---|---|---|
-| Availability of business pages | **Target 99.9% per month** (at most 43 minutes unavailable), above the 99% floor | External probe: every business page returns 200 with its own title and security headers |
+| Availability of business pages | **Target 99.9% per month** (at most 43 minutes unavailable), above the 99% floor | External probe: every business page returns 200 with its own title and security headers. Today it runs every 3 hours, which confirms the site is up but cannot measure a 43-minute monthly budget; a one-minute monitor (roadmap) is needed to measure the target |
 | Correctness | Every page shows only its own business's checked facts | Built-output tests on every release; live probe |
 | Recovery time (RTO) | Under 5 minutes to the previous release | Rollback drill (Verified: under 10 seconds) |
 | Data loss (RPO) | Not applicable: the site stores no data; every release is archived | Release manifests and archives |

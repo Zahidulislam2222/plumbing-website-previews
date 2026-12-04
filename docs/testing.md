@@ -7,7 +7,7 @@ Results below are from the current release. Run every gate with `npm run check` 
 |---|---|---|---|
 | Types | TypeScript 7 (`tsc --noEmit`) | Code and config shapes agree | Pass |
 | Lint | oxlint (React, hooks, jsx-a11y, unicorn, import rules), warnings fail | Common bugs and accessibility mistakes in JSX | 0 warnings |
-| Unit | Node test runner | Data validation, contact links and encoding, message text, star fill, page data, content placeholders, banned claims, configuration boundaries | 31 pass |
+| Unit | Node test runner | Data validation, contact links and encoding, message text, star fill, page data, content placeholders, banned claims, configuration boundaries, probe output never naming a secret slug | 32 pass |
 | Built output | Node test runner on `dist/` | One page per live business with its own title, link preview and no-script text; page data holds only that business; bundles hold none; home page lists none; no third-party fonts or images; no banned claim | 5 pass |
 | Browser | Chrome via playwright-core, axe-core 4.14 (one load test per business, so the count follows the list) | Each page loads at the top with its facts, correct contact channel, no console error and no third-party request; WCAG 2.2 AA (serious and critical) on phone and desktop; keyboard use, skip link, focus never hidden; reduced motion; map only on request; message builder for SMS and WhatsApp; no-script fallback; 404; home page | 19 pass on the 8 live businesses; 15 on the 4 example businesses |
 | Secrets | gitleaks (pre-commit and CI) | No credentials in commits | No leaks |

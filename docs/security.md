@@ -30,7 +30,7 @@ the supply chain.
 | Visitor input breaking out of a message link | `encodeURIComponent` on the whole message; tested with quotes, `<`, `#`, `&`, newlines and emoji |
 | Clickjacking | `frame-ancestors 'none'` and `X-Frame-Options DENY` |
 | Prospect list scraping | Per-page data; real list not in the repository; no index of businesses |
-| Traffic floods | Cloudflare proxy and edge cache in front of a resource-limited container; the origin itself accepts at most 100 requests per second in total (burst 250) and answers 429 beyond that, so bursts must be served from the edge (see [scalability.md](scalability.md)) |
+| Traffic floods | Cloudflare proxy and edge cache in front of a resource-limited container; the origin itself accepts at most 100 file requests per second in total (burst 250; `origin` in `config/site.json`) and answers 429 beyond that. Redirects and refused methods are answered before this limit; they cost almost nothing and Cloudflare is in front of them, so bursts must be served from the edge (see [scalability.md](scalability.md)) |
 | Compromised dependency | Lockfile, audit, minimal runtime dependencies, no build-time network access needed |
 | Server compromise spreading | Container isolation limits; the site has no credentials or data to steal |
 

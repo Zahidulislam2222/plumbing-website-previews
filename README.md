@@ -14,7 +14,7 @@ is kept out of search engines. The root address explains the service and lists n
 | Frontend | React 19, Vite 8, Tailwind CSS 4, TypeScript 7, Motion, optional three.js hero |
 | Delivery | Prerendered static pages, nginx 1.30 (Alpine, read-only container), Caddy, Cloudflare |
 | Backend | None by design: no server code, database, cookies or stored visitor data (see [architecture](docs/architecture.md)) |
-| Quality gates | Types, oxlint, 31 unit, 5 built-output and real-browser tests with axe WCAG 2.2 AA (19 with the 8 live businesses, 15 on the 4 example businesses), secret and code scanning on every commit |
+| Quality gates | Types, oxlint, 32 unit, 5 built-output and real-browser tests with axe WCAG 2.2 AA (19 with the 8 live businesses, 15 on the 4 example businesses), secret and code scanning on every commit |
 | Licence | Apache-2.0 |
 
 ## Documentation
@@ -42,7 +42,7 @@ Requires Node 22.18 or newer (the build scripts import TypeScript modules direct
 
 ```powershell
 npm ci
-npm run dev          # http://127.0.0.1:3000/<business>
+npm run dev          # http://127.0.0.1:3000/<business> (dev.port in config/site.json)
 npm run build        # dist/<business>/index.html per business that has not expired, plus the home page
 npm run serve        # http://127.0.0.1:4175/ (dev.servePort in config/site.json, or PORT): dist/ like production, CSP included
 ```

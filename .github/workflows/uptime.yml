@@ -21,10 +21,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
+      # Second layer: mask each slug on its own, since GitHub masks only the whole secret value.
+      # The probe itself never prints a slug in this mode (test/unit/probe.test.ts).
+      - name: Mask each business slug in the log
+        env:
+          PROBE_SLUGS: ${{ secrets.PROBE_SLUGS }}
+        run: |
+          IFS=',' read -ra slugs <<< "$PROBE_SLUGS"
+          for slug in "${slugs[@]}"; do
+            slug="$(echo "$slug" | xargs)"
+            if [ -n "$slug" ]; then echo "::add-mask::$slug"; fi
+          done
       - run: npm run probe
         env:
           # Comma-separated business slugs, stored as a repository secret so the public

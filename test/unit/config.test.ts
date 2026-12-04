@@ -56,6 +56,15 @@ test('the Caddy template renders the site file for the public host', () => {
     .replace('%%PUBLIC_HOST%%', new URL(site.publicOrigin).host)
     .replace('%%HTTP_PORT%%', '18000');
   assert.equal(rendered, 'plumbing.mehzsolution.com {\n    encode zstd gzip\n    reverse_proxy 127.0.0.1:18000\n    log\n}\n');
+  // The origin rate limit comes from config/site.json, not from literals in the template.
+  const nginx = read('deploy', 'nginx.conf.template');
+  assert.doesNotMatch(nginx, /rate=\d|burst=\d/);
+  const nginxRendered = nginx
+    .split('%%ORIGIN_RATE%%').join(String(site.origin.rateLimitPerSecond))
+    .split('%%ORIGIN_BURST%%').join(String(site.origin.rateLimitBurst));
+  assert.match(nginxRendered, new RegExp(`rate=${site.origin.rateLimitPerSecond}r/s;`));
+  assert.match(nginxRendered, new RegExp(`burst=${site.origin.rateLimitBurst} nodelay;`));
+  assert.doesNotMatch(nginxRendered, /%%[A-Z_]+%%/);
 });
 
 test('the CSP allows no third-party fonts or images', () => {

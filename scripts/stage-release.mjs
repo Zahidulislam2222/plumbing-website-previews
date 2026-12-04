@@ -45,6 +45,8 @@ for (const key of ['WEB_IMAGE', 'HTTP_PORT', 'NETWORK_SUBNET']) {
   if (!env[key]) throw new Error(`Previous release .env lacks ${key}`);
 }
 
+const nginxValues = (s) => ({ ORIGIN_RATE: String(s.origin.rateLimitPerSecond), ORIGIN_BURST: String(s.origin.rateLimitBurst) });
+
 const render = (templatePath, values) => {
   let text = readFileSync(join(root, templatePath), 'utf8');
   for (const [key, value] of Object.entries(values)) text = text.split(`%%${key}%%`).join(value);
@@ -56,7 +58,7 @@ mkdirSync(target);
 cpSync(join(releasesDir, previous, '.env'), join(target, '.env'));
 cpSync(join(root, 'deploy', 'compose.yaml'), join(target, 'compose.yaml'));
 cpSync(dist, join(target, 'dist'), { recursive: true });
-writeFileSync(join(target, 'nginx.conf'), render('deploy/nginx.conf.template', {}));
+writeFileSync(join(target, 'nginx.conf'), render('deploy/nginx.conf.template', nginxValues(site)));
 writeFileSync(
   join(target, 'plumbing.caddy'),
   render('deploy/plumbing.caddy.template', { PUBLIC_HOST: new URL(site.publicOrigin).host, HTTP_PORT: env.HTTP_PORT })

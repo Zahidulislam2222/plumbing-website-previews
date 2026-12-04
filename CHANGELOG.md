@@ -2,6 +2,19 @@
 
 Newest first. Dates are release dates.
 
+## 2026-12-04: monitoring and configuration hardening
+
+### Fixed
+- The uptime probe no longer names business pages in its output when they come from the
+  `PROBE_SLUGS` secret (it reports "page N of M"), and the workflow masks each slug, so a failed
+  run cannot list the businesses in a public log. A unit test runs the probe against a failing
+  server and checks the output.
+- The Semgrep commit hook fails when Semgrep is missing instead of passing unchecked.
+
+### Changed
+- The origin rate limit, the probe timeout and the dev server port moved into `config/site.json`.
+- GitHub Actions are pinned to commit SHAs.
+
 ## 2026-12-04: new address, home page, public repository
 
 ### Changed
